@@ -15,7 +15,7 @@
           <div class="card-cover">
             <img :src="playlist.cover" :alt="playlist.name" />
             <div class="card-overlay">
-              <button class="play-btn">
+              <button class="play-btn" @click.stop="playPlaylist(playlist)">
                 <svg viewBox="0 0 24 24" width="24" height="24">
                   <path d="M8 5v14l11-7z"/>
                 </svg>
@@ -105,6 +105,13 @@ onMounted(async () => {
 
 function goToPlaylist(id: string) {
   router.push(`/playlist/${id}`)
+}
+
+function playPlaylist(playlist: Playlist) {
+  if (playlist.songs && playlist.songs.length > 0) {
+    playerStore.addMultipleToPlaylist(playlist.songs)
+    playerStore.setCurrentSong(playlist.songs[0], 0)
+  }
 }
 
 function playSong(song: Song, index: number) {

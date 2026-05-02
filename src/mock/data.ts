@@ -3,7 +3,7 @@ import type { Song, Playlist, Album, Artist, MV, User } from '@/types'
 export const mockUser: User = {
   id: 'user_001',
   nickname: '音乐爱好者',
-  avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar%20cartoon%20style%20music%20lover&image_size=square',
+  avatar: 'https://picsum.photos/seed/user1/200/200',
   level: 10,
   signature: '音乐是生活的调味剂'
 }
@@ -16,7 +16,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '十一月的萧邦',
     albumId: 'album_001',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20night%20romantic%20piano&image_size=square',
+    cover: 'https://picsum.photos/seed/song1/400/400',
     duration: 223,
     url: 'https://example.com/song1.mp3',
     lyricUrl: 'https://example.com/lyric1.lrc',
@@ -29,7 +29,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '叶惠美',
     albumId: 'album_002',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20sunny%20day%20blue%20sky&image_size=square',
+    cover: 'https://picsum.photos/seed/song2/400/400',
     duration: 269,
     url: 'https://example.com/song2.mp3',
     mvId: 'mv_002'
@@ -41,7 +41,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '魔杰座',
     albumId: 'album_003',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20rice%20field%20sunset%20warm&image_size=square',
+    cover: 'https://picsum.photos/seed/song3/400/400',
     duration: 223,
     url: 'https://example.com/song3.mp3',
     mvId: 'mv_003'
@@ -53,7 +53,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '七里香',
     albumId: 'album_004',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20gardenia%20flowers%20spring&image_size=square',
+    cover: 'https://picsum.photos/seed/song4/400/400',
     duration: 299,
     url: 'https://example.com/song4.mp3',
     mvId: 'mv_004'
@@ -65,7 +65,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '我很忙',
     albumId: 'album_005',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20chinese%20porcelain%20blue%20white&image_size=square',
+    cover: 'https://picsum.photos/seed/song5/400/400',
     duration: 239,
     url: 'https://example.com/song5.mp3',
     mvId: 'mv_005'
@@ -77,7 +77,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '周杰伦的床边故事',
     albumId: 'album_006',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20balloon%20romantic%20pink&image_size=square',
+    cover: 'https://picsum.photos/seed/song6/400/400',
     duration: 215,
     url: 'https://example.com/song6.mp3',
     mvId: 'mv_006'
@@ -89,7 +89,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '范特西',
     albumId: 'album_007',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20simple%20love%20sweet&image_size=square',
+    cover: 'https://picsum.photos/seed/song7/400/400',
     duration: 270,
     url: 'https://example.com/song7.mp3'
   },
@@ -100,7 +100,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '范特西',
     albumId: 'album_007',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20nunchucks%20kung%20fu&image_size=square',
+    cover: 'https://picsum.photos/seed/song8/400/400',
     duration: 200,
     url: 'https://example.com/song8.mp3'
   },
@@ -111,7 +111,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: 'Jay',
     albumId: 'album_008',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20tornado%20storm&image_size=square',
+    cover: 'https://picsum.photos/seed/song9/400/400',
     duration: 255,
     url: 'https://example.com/song9.mp3'
   },
@@ -122,7 +122,7 @@ export const mockSongs: Song[] = [
     artistId: 'artist_001',
     album: '跨时代',
     albumId: 'album_009',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20fireworks%20ancient%20city&image_size=square',
+    cover: 'https://picsum.photos/seed/song10/400/400',
     duration: 305,
     url: 'https://example.com/song10.mp3'
   }
@@ -132,7 +132,7 @@ export const mockPlaylists: Playlist[] = [
   {
     id: 'playlist_001',
     name: '华语经典金曲',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playlist%20cover%20chinese%20classic%20music%20golden%20oldies&image_size=square',
+    cover: 'https://picsum.photos/seed/playlist1/400/400',
     creator: '音乐达人',
     creatorId: 'user_001',
     playCount: 1234567,
@@ -144,7 +144,7 @@ export const mockPlaylists: Playlist[] = [
   {
     id: 'playlist_002',
     name: '深夜治愈系',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playlist%20cover%20late%20night%20healing%20peaceful%20moonlight&image_size=square',
+    cover: 'https://picsum.photos/seed/playlist2/400/400',
     creator: '深夜电台',
     creatorId: 'user_002',
     playCount: 987654,
@@ -156,7 +156,7 @@ export const mockPlaylists: Playlist[] = [
   {
     id: 'playlist_003',
     name: '运动健身必备',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playlist%20cover%20workout%20fitness%20energetic%20gym&image_size=square',
+    cover: 'https://picsum.photos/seed/playlist3/400/400',
     creator: '健身教练',
     creatorId: 'user_003',
     playCount: 567890,
@@ -168,7 +168,7 @@ export const mockPlaylists: Playlist[] = [
   {
     id: 'playlist_004',
     name: '学习工作专注',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playlist%20cover%20study%20work%20focus%20concentration&image_size=square',
+    cover: 'https://picsum.photos/seed/playlist4/400/400',
     creator: '学霸笔记',
     creatorId: 'user_004',
     playCount: 456789,
@@ -180,7 +180,7 @@ export const mockPlaylists: Playlist[] = [
   {
     id: 'playlist_005',
     name: '浪漫情歌精选',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playlist%20cover%20romantic%20love%20song%20hearts&image_size=square',
+    cover: 'https://picsum.photos/seed/playlist5/400/400',
     creator: '爱情故事',
     creatorId: 'user_005',
     playCount: 789012,
@@ -192,7 +192,7 @@ export const mockPlaylists: Playlist[] = [
   {
     id: 'playlist_006',
     name: '怀旧金曲回忆',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playlist%20cover%20nostalgic%20oldies%20memories%20vintage&image_size=square',
+    cover: 'https://picsum.photos/seed/playlist6/400/400',
     creator: '时光机',
     creatorId: 'user_006',
     playCount: 345678,
@@ -207,7 +207,7 @@ export const mockAlbums: Album[] = [
   {
     id: 'album_001',
     name: '十一月的萧邦',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=album%20cover%20november%20chopin%20piano%20autumn&image_size=square',
+    cover: 'https://picsum.photos/seed/album1/400/400',
     artist: '周杰伦',
     artistId: 'artist_001',
     publishTime: '2005-11-01',
@@ -217,7 +217,7 @@ export const mockAlbums: Album[] = [
   {
     id: 'album_002',
     name: '叶惠美',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=album%20cover%20yeh%20hui%20mei%20style%20creative&image_size=square',
+    cover: 'https://picsum.photos/seed/album2/400/400',
     artist: '周杰伦',
     artistId: 'artist_001',
     publishTime: '2003-07-31',
@@ -227,7 +227,7 @@ export const mockAlbums: Album[] = [
   {
     id: 'album_003',
     name: '魔杰座',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=album%20cover%20magic%20capricorn%20zodiac%20mystery&image_size=square',
+    cover: 'https://picsum.photos/seed/album3/400/400',
     artist: '周杰伦',
     artistId: 'artist_001',
     publishTime: '2008-10-15',
@@ -240,7 +240,7 @@ export const mockArtists: Artist[] = [
   {
     id: 'artist_001',
     name: '周杰伦',
-    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=jay%20chou%20portrait%20musician%20singer&image_size=square',
+    avatar: 'https://picsum.photos/seed/artist1/400/400',
     albumCount: 15,
     songCount: 300,
     description: '华语乐坛天王级歌手，创作才子，以独特的音乐风格征服了无数听众',
@@ -250,7 +250,7 @@ export const mockArtists: Artist[] = [
   {
     id: 'artist_002',
     name: '林俊杰',
-    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=jj%20lin%20portrait%20musician%20singer&image_size=square',
+    avatar: 'https://picsum.photos/seed/artist2/400/400',
     albumCount: 14,
     songCount: 250,
     description: '新加坡创作歌手，音乐才子，温暖的嗓音治愈人心',
@@ -260,7 +260,7 @@ export const mockArtists: Artist[] = [
   {
     id: 'artist_003',
     name: '陈奕迅',
-    avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=eason%20chan%20portrait%20musician%20singer&image_size=square',
+    avatar: 'https://picsum.photos/seed/artist3/400/400',
     albumCount: 20,
     songCount: 400,
     description: '香港实力派歌手，歌神接班人，深情的歌声打动无数人',
@@ -273,7 +273,7 @@ export const mockMVs: MV[] = [
   {
     id: 'mv_001',
     name: '夜曲',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20video%20cover%20nocturne%20night%20romantic&image_size=landscape_16_9',
+    cover: 'https://picsum.photos/seed/mv1/800/450',
     artist: '周杰伦',
     artistId: 'artist_001',
     duration: 250,
@@ -284,7 +284,7 @@ export const mockMVs: MV[] = [
   {
     id: 'mv_002',
     name: '晴天',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20video%20cover%20sunny%20day%20school%20romance&image_size=landscape_16_9',
+    cover: 'https://picsum.photos/seed/mv2/800/450',
     artist: '周杰伦',
     artistId: 'artist_001',
     duration: 300,
@@ -295,7 +295,7 @@ export const mockMVs: MV[] = [
   {
     id: 'mv_003',
     name: '稻香',
-    cover: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20video%20cover%20rice%20field%20countryside%20warm&image_size=landscape_16_9',
+    cover: 'https://picsum.photos/seed/mv3/800/450',
     artist: '周杰伦',
     artistId: 'artist_001',
     duration: 260,
@@ -306,6 +306,8 @@ export const mockMVs: MV[] = [
 ]
 
 export const mockLyrics = `[00:00.00]夜曲 - 周杰伦
+[00:05.00]词：方文山
+[00:10.00]曲：周杰伦
 [00:15.00]一群嗜血的蚂蚁
 [00:18.00]被腐肉所吸引
 [00:21.00]我面无表情

@@ -146,7 +146,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { usePlayerStore, usePlaylistStore } from '@/store'
 import { formatTime } from '@/utils'
 import LyricPanel from '../LyricPanel/index.vue'
@@ -270,6 +270,49 @@ function handleShortcuts(event: KeyboardEvent) {
       break
   }
 }
+
+watch(
+  () => playerStore.currentSong,
+  (newSong) => {
+    if (newSong) {
+      loadSong(newSong)
+    }
+  }
+)
+
+watch(
+  () => playerStore.isPlaying,
+  (newIsPlaying) => {
+    if (audioRef.value) {
+      if (newIsPlaying) {
+        audioRef.value.play().catch(() => {})
+      } else {
+        audioRef.value.pause()
+      }
+    }
+  }
+)
+
+watch(
+  () => playerStore.volume,
+  (newVolume) => {
+    if (audioRef.value) {
+      audioRef.value.volume = newVolume
+    }
+  }
+)
+
+watch(
+  () => playerStore.currentTime,
+  (newTime) => {
+    if (audioRef.value) {
+      const diff = Math.abs(audioRef.value.currentTime - newTime)
+      if (diff > 1) {
+        audioRef.value.currentTime = newTime
+      }
+    }
+  }
+)
 
 onMounted(() => {
   initAudio()
