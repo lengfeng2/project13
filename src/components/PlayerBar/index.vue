@@ -158,6 +158,8 @@ const playlistStore = usePlaylistStore()
 const showPlaylist = ref(false)
 
 const audioRef = ref<HTMLAudioElement | null>(null)
+const mockPlayInterval = ref<number | null>(null)
+const isAudioWorking = ref(false)
 
 const progressPercent = computed(() => {
   if (playerStore.duration > 0) {
@@ -173,7 +175,7 @@ function handleProgressClick(event: MouseEvent) {
   const percent = (event.clientX - rect.left) / rect.width
   const newTime = percent * playerStore.duration
   playerStore.setCurrentTime(newTime)
-  if (audioRef.value) {
+  if (audioRef.value && isAudioWorking.value) {
     audioRef.value.currentTime = newTime
   }
 }
@@ -194,12 +196,39 @@ function handleLike() {
   }
 }
 
+function startMockPlay() {
+  if (mockPlayInterval.value) {
+    clearInterval(mockPlayInterval.value)
+  }
+  
+  mockPlayInterval.value = window.setInterval(() => {
+    if (playerStore.isPlaying && playerStore.duration > 0) {
+      const newTime = playerStore.currentTime + 1
+      if (newTime >= playerStore.duration) {
+        playerStore.next()
+      } else {
+        playerStore.setCurrentTime(newTime)
+        playerStore.updateCurrentLyricIndex(newTime)
+      }
+    }
+  }, 1000)
+}
+
+function stopMockPlay() {
+  if (mockPlayInterval.value) {
+    clearInterval(mockPlayInterval.value)
+    mockPlayInterval.value = null
+  }
+}
+
 function initAudio() {
   audioRef.value = new Audio()
   audioRef.value.volume = playerStore.volume
 
   audioRef.value.addEventListener('timeupdate', () => {
     if (audioRef.value) {
+      isAudioWorking.value = true
+      stopMockPlay()
       playerStore.setCurrentTime(audioRef.value.currentTime)
       playerStore.updateCurrentLyricIndex(audioRef.value.currentTime)
     }
@@ -207,17 +236,24 @@ function initAudio() {
 
   audioRef.value.addEventListener('loadedmetadata', () => {
     if (audioRef.value) {
+      isAudioWorking.value = true
+      stopMockPlay()
       playerStore.setDuration(audioRef.value.duration)
     }
   })
 
   audioRef.value.addEventListener('ended', () => {
+    isAudioWorking.value = true
     playerStore.next()
   })
 
   audioRef.value.addEventListener('error', () => {
-    console.log('Audio play error, continue with mock data')
+    console.log('Audio play error, using mock playback')
+    isAudioWorking.value = false
+    startMockPlay()
   })
+
+  startMockPlay()
 }
 
 async function loadSong(song: Song) {
@@ -225,12 +261,19 @@ async function loadSong(song: Song) {
     const lyrics = await getLyrics(song.id)
     playerStore.setLyrics(lyrics)
   }
+
+  if (song.duration) {
+    playerStore.setDuration(song.duration)
+  }
   
   if (audioRef.value) {
     audioRef.value.src = song.url
     audioRef.value.load()
     if (playerStore.isPlaying) {
-      audioRef.value.play().catch(() => {})
+      audioRef.value.play().catch(() => {
+        isAudioWorking.value = false
+        startMockPlay()
+      })
     }
   }
 }
@@ -283,9 +326,12 @@ watch(
 watch(
   () => playerStore.isPlaying,
   (newIsPlaying) => {
-    if (audioRef.value) {
+    if (audioRef.value && isAudioWorking.value) {
       if (newIsPlaying) {
-        audioRef.value.play().catch(() => {})
+        audioRef.value.play().catch(() => {
+          isAudioWorking.value = false
+          startMockPlay()
+        })
       } else {
         audioRef.value.pause()
       }
@@ -305,7 +351,7 @@ watch(
 watch(
   () => playerStore.currentTime,
   (newTime) => {
-    if (audioRef.value) {
+    if (audioRef.value && isAudioWorking.value) {
       const diff = Math.abs(audioRef.value.currentTime - newTime)
       if (diff > 1) {
         audioRef.value.currentTime = newTime
@@ -325,6 +371,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleShortcuts)
+  stopMockPlay()
   if (audioRef.value) {
     audioRef.value.pause()
     audioRef.value = null
@@ -583,7 +630,6 @@ onUnmounted(() => {
       background: #fff;
       opacity: 0;
       transition: opacity 0.3s ease;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     }
   }
 
